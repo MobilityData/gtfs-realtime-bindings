@@ -8,7 +8,7 @@ Buffer GTFS-realtime data feed into Golang objects.
 ## Add the Dependency
 
 To use the `gtfs-realtime-bindings` structs in your own project, you need to
-first install this library with: 
+first install this library with:
 
 ```
 go get github.com/MobilityData/gtfs-realtime-bindings/golang/gtfs
@@ -32,7 +32,7 @@ import (
     "fmt"
     "google.golang.org/protobuf/proto"
     "github.com/MobilityData/gtfs-realtime-bindings/golang/gtfs"
-    "io/ioutil"
+    "io"
     "log"
     "net/http"
 )
