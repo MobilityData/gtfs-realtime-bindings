@@ -45,7 +45,7 @@ We don't provide generated code for C++, use the official protoc compiler for th
 
 These bindings are maintained outside this project:
 
-* PHP: [gtfs-realtime-php](https://github.com/FivePaths/gtfs-realtime-php), published on Packagist as [`gtfs-media/gtfs-realtime-php`](https://packagist.org/packages/gtfs-media/gtfs-realtime-php)
+* PHP: [gtfs-realtime-php](https://github.com/FivePaths/gtfs-realtime-php), published on Packagist as [`gtfs-media/gtfs-realtime-php`](https://packagist.org/packages/gtfs-media/gtfs-realtime-php) (GPL-3.0-or-later)
 
 Are we missing your favorite language? Consider contributing:
 
