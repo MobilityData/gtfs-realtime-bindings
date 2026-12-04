@@ -23,11 +23,11 @@
         "buildProto": "pbjs -t static-module -w commonjs -o gtfs-realtime.js ../gtfs-realtime.proto && pbts -o gtfs-realtime.d.ts gtfs-realtime.js"
     },
     "dependencies": {
-        "protobufjs": "^8.2.1",
-        "protobufjs-cli": "^2.2.1"
+        "protobufjs": "^8.2.1"
     },
     "devDependencies": {
         "mocha": "^11.7.5",
+        "protobufjs-cli": "^2.2.1",
         "should": "^13.2.3"
     },
     "licenses": [
