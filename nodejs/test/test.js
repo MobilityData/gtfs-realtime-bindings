@@ -28,7 +28,7 @@ function roundTrip(msg) {
 
 describe('GtfsRealtimeApi', function () {
 
-  // ── Existing fixture test ────────────────────────────────────────────────
+  // ── Binary fixtures ──────────────────────────────────────────────────────
   describe('FeedMessage#decode() from binary fixture', function () {
     it('should decode vehicle position proto data without error', function (done) {
       fs.readFile('test/vehicle_position.pb', function (err, data) {
@@ -42,6 +42,35 @@ describe('GtfsRealtimeApi', function () {
         assert.equal(vehicle.trip.tripId, 't0');
         done();
       });
+    });
+
+    // Both fixtures below were encoded with protoc, independently of the JS bindings.
+    it('should decode a skipped stop followed by an early arrival and late departure', function () {
+      var feed = tr.FeedMessage.decode(fs.readFileSync('test/trip_update.pb'));
+      feed.entity.should.have.length(1);
+      var update = feed.entity[0].tripUpdate;
+      assert.equal(update.trip.tripId, 'T7');
+      var stops = update.stopTimeUpdate;
+      stops.should.have.length(2);
+      assert.equal(stops[0].stopSequence, 4);
+      assert.equal(stops[0].scheduleRelationship, tr.TripUpdate.StopTimeUpdate.ScheduleRelationship.SKIPPED);
+      assert.equal(stops[1].stopSequence, 5);
+      assert.equal(stops[1].arrival.delay, -45);
+      assert.equal(stops[1].departure.delay, 15);
+    });
+
+    it('should decode a stop relocation alert announced before it takes effect', function () {
+      var feed = tr.FeedMessage.decode(fs.readFileSync('test/alert.pb'));
+      feed.entity.should.have.length(1);
+      var alert = feed.entity[0].alert;
+      assert.equal(alert.effect, tr.Alert.Effect.STOP_MOVED);
+      assert.equal(alert.informedEntity[0].routeId, 'R7');
+      assert.equal(alert.informedEntity[0].stopId, 'S4');
+      assert.equal(alert.communicationPeriod[0].start, 1700000000);
+      assert.equal(alert.impactPeriod[0].start, 1700003600);
+      assert.equal(alert.impactPeriod[0].end, 1700007200);
+      assert.equal(alert.headerText.translation[0].language, 'ro');
+      assert.equal(alert.headerText.translation[0].text, 'Stație mutată');
     });
   });
 
